@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đặt lịch - Nha Khoa Nhật</title>
+  <!-- dùng chung style của index -->
+  <link rel="stylesheet" href="../style.css" />
+  <!-- style riêng cho flow đặt lịch -->
+  <link rel="stylesheet" href="booking.css" />
+</head>
+<body class="booking-body">
+  <!-- TOPBAR giống index.html -->
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="../index.html">
+        <img src="../image/logo.png" alt="Nha Khoa Nhật" class="logo-img" />
+        <span class="brand">NHA KHOA NHẬT</span>
+      </a>
+      <nav class="menu">
+        <a href="../index.html#about">Giới thiệu</a>
+        <a href="../dichvu/service.html#services">Dịch vụ</a>
+        <a href="../index.html#price">Bảng giá</a>
+        <a href="../index.html#news">Tin tức</a>
+        <a href="../index.html#reward">Tri ân</a>
+        <a class="btn-apt" href="auth.html">ĐẶT HẸN</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Thanh tóm tắt lựa chọn (nằm dưới toolbar) -->
+  <div class="summary-bar">
+    <div class="container summary-inner">
+      <div class="pill-sum" id="summaryBar">
+        <span id="sumService">Dịch vụ</span>
+        <span>•</span>
+        <span id="sumFormat">Hình thức</span>
+        <span>•</span>
+        <span id="sumBranch">Chi nhánh</span>
+        <span>•</span>
+        <span id="sumDate">Ngày</span>
+      </div>
+      <div class="top-actions">
+        <button id="editAll" class="icon-btn" title="Sửa lựa chọn">✎</button>
+        <div class="user-pill" id="userName">Khách</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="booking-wrap">
+    <!-- left sidebar -->
+    <aside class="left-rail" id="leftRail">
+      <div class="lr-head">
+        <button id="backStep" class="icon-btn">←</button>
+        <div>
+          <div class="lr-title" id="lrTitle">Chọn dịch vụ nha khoa</div>
+          <div class="lr-lang">VI</div>
+        </div>
+      </div>
+      <p class="lr-desc" id="lrDesc">Hãy chọn loại dịch vụ bạn cần trước khi đặt lịch.</p>
+      <div class="lr-progress"><div id="lrBar" class="lr-bar"></div></div>
+      <div class="lr-step">Bước <span id="lrStep">1</span>/4</div>
+    </aside>
+
+    <!-- main content -->
+    <section class="content" id="content">
+      <!-- Step 1 -->
+      <div class="panel" data-step="1">
+        <h1 class="panel-title">Bạn cần dịch vụ nha khoa nào?</h1>
+        <div class="grid-cards" id="serviceList"></div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="panel" data-step="2" hidden>
+        <h1 class="panel-title">Bạn muốn hình thức khám nào?</h1>
+        <div class="grid-cards" id="formatList"></div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="panel" data-step="3" hidden>
+        <h1 class="panel-title">Bạn muốn khám ở đâu?</h1>
+        <div class="grid2">
+          <div>
+            <label>Tỉnh/Thành phố</label>
+            <select id="citySel"></select>
+          </div>
+          <div>
+            <label>Chi nhánh</label>
+            <select id="branchSel"></select>
+          </div>
+        </div>
+        <div class="panel-actions">
+          <button class="primary" id="toStep4">Tiếp tục</button>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="panel" data-step="4" hidden>
+        <h1 class="panel-title">Chọn ngày khám</h1>
+        <div id="calendarWrap" class="calendar-wrap"></div>
+        <div class="panel-actions">
+          <button class="primary" id="findSessions">Tìm lịch</button>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="panel" data-step="5" hidden>
+        <div class="list-head">
+          <div class="list-title">Kết quả lịch hẹn</div>
+          <div class="sort">
+            Sắp xếp:
+            <select id="sortSel">
+              <option value="time">Thời gian sớm nhất</option>
+              <option value="price">Phí thấp nhất</option>
+            </select>
+          </div>
+        </div>
+        <div id="sessionList" class="session-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="booking-footer">
+    © 2025 Nha Khoa Nhật • Demo đặt lịch học JS
+  </footer>
+
+  <script src="booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dịch vụ - Nha Khoa Nhật</title>
+  <!-- CSS chung của site -->
+  <link rel="stylesheet" href="../style.css" />
+  <!-- CSS riêng cho trang dịch vụ -->
+  <link rel="stylesheet" href="service.css" />
+</head>
+<body>
+  <!-- TOPBAR giống các trang -->
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="../index.html">
+        <img src="../image/logo.png" alt="Nha Khoa Nhật" class="logo-img" />
+      </a>
+      <nav class="menu">
+        <a href="../index.html#about">Giới thiệu</a>
+        <a class="active" href="../services.html">Dịch vụ</a>
+        <a href="../index.html#price">Bảng giá</a>
+        <a href="../index.html#news">Tin tức</a>
+        <a href="../index.html#reward">Tri ân</a>
+        <a class="btn-apt" href="../booking/auth.html">ĐẶT HẸN</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="svc-hero">
+    <div class="container hero-inner">
+      <div>
+        <p class="eyebrow">Dịch vụ</p>
+        <h1>Dịch vụ nha khoa toàn diện</h1>
+        <p class="lead">An toàn – chính xác – thẩm mỹ. Đội ngũ bác sĩ có chứng chỉ hành nghề, quy trình đạt chuẩn Sở Y tế.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TABS DỊCH VỤ -->
+  <section class="container svc-tabs">
+    <div id="svcPills" class="pill-row"><!-- render bằng JS --></div>
+    <div id="svcContent" class="svc-content"><!-- render bằng JS --></div>
+  </section>
+
+  <!-- COUNTERS -->
+  <section id="stats" class="stats">
+    <div class="container stat-grid">
+      <!-- render bằng JS -->
+    </div>
+  </section>
+
+  <!-- BRAND MARQUEE -->
+  <section class="brands">
+    <div class="container">
+      <h2 class="section-title center">Được nhiều thương hiệu & đối tác tin tưởng</h2>
+    </div>
+    <div class="marquee">
+      <div id="brandTrack" class="track"><!-- render bằng JS --></div>
+    </div>
+  </section>
+
+  <!-- THƯ VIỆN HÌNH DỊCH VỤ -->
+  <section class="container gallery">
+    <h2 class="section-title">Thư viện dịch vụ</h2>
+    <div id="galleryGrid" class="gallery-grid"><!-- render bằng JS --></div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Hotline: <a href="tel:19006899">1900 6899</a> • Email: lnhat1938@gmail.com</p>
+      <p>© 2025 Nha Khoa Nhật</p>
+    </div>
+  </footer>
+
+  <script src="service.js"></script>
+</body>
+</html>

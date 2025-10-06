@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Đăng nhập - Nha Khoa Nhật</title>
+  <!-- dùng chung style của index -->
+  <link rel="stylesheet" href="../style.css" />
+  <!-- style riêng cho trang booking/auth -->
+  <link rel="stylesheet" href="booking.css" />
+</head>
+<body class="auth-body">
+  <!-- TOPBAR giống index.html -->
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="../index.html">
+        <img src="../image/logo.png" alt="Nha Khoa Nhật" class="logo-img" />
+        <span class="brand">NHA KHOA NHẬT</span>
+      </a>
+      <nav class="menu">
+        <a href="../index.html#about">Giới thiệu</a>
+        <a href="../dichvu/service.html#services">Dịch vụ</a>
+        <a href="../index.html#price">Bảng giá</a>
+        <a href="../index.html#news">Tin tức</a>
+        <a href="../index.html#reward">Tri ân</a>
+        <a class="btn-apt" href="auth.html">ĐẶT HẸN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-wrap">
+    <section class="auth-card">
+      <div class="auth-tabs">
+        <button id="tabLogin" class="active">Đăng nhập</button>
+        <button id="tabRegister">Đăng ký</button>
+      </div>
+
+      <!-- Đăng nhập -->
+      <form id="loginForm" class="auth-form show">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="email@domain.com" required />
+        <label>Mật khẩu</label>
+        <input type="password" id="loginPass" placeholder="••••••••" required />
+        <button class="primary" type="submit">Đăng nhập</button>
+      </form>
+
+      <!-- Đăng ký -->
+      <form id="regForm" class="auth-form">
+        <div class="grid2">
+          <div>
+            <label>Họ tên</label>
+            <input type="text" id="regName" placeholder="Nguyễn Văn A" required />
+          </div>
+          <div>
+            <label>Số điện thoại</label>
+            <input type="tel" id="regPhone" placeholder="09xx xxx xxx" required />
+          </div>
+        </div>
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="email@domain.com" required />
+        <label>Mật khẩu</label>
+        <input type="password" id="regPass" placeholder="Tối thiểu 6 ký tự" minlength="6" required />
+        <button class="primary" type="submit">Tạo tài khoản</button>
+      </form>
+    </section>
+  </main>
+
+  <script>
+  // ==== Tabs ====
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const loginForm = document.getElementById('loginForm');
+    const regForm = document.getElementById('regForm');
+    tabLogin.onclick = ()=>{ tabLogin.classList.add('active'); tabRegister.classList.remove('active'); loginForm.classList.add('show'); regForm.classList.remove('show'); };
+    tabRegister.onclick = ()=>{ tabRegister.classList.add('active'); tabLogin.classList.remove('active'); regForm.classList.add('show'); loginForm.classList.remove('show'); };
+
+    // ==== Storage helpers (CHUẨN HOÁ dữ liệu khi đọc) ====
+    const USERS_KEY = 'nk_users';
+    const TOKEN_KEY = 'nk_token';
+
+    function normalize(u){
+      return {
+        ...u,
+        email: (u.email || '').toLowerCase().trim(),
+        pass:  (u.pass  || '').toString().trim(),
+        name:  (u.name  || '').toString().trim(),
+        phone: (u.phone || '').toString().trim(),
+      };
+    }
+
+    function readUsers(){
+      try{
+        const arr = JSON.parse(localStorage.getItem(USERS_KEY)) || [];
+        const norm = arr.map(normalize);
+        // ghi đè lại để xoá khoảng trắng cũ nếu có
+        localStorage.setItem(USERS_KEY, JSON.stringify(norm));
+        return norm;
+      }catch{
+        return [];
+      }
+    }
+
+    function writeUsers(arr){
+      const norm = arr.map(normalize);
+      localStorage.setItem(USERS_KEY, JSON.stringify(norm));
+    }
+
+    // ==== Seed TK demo (chạy 1 lần) ====
+    (function seedDemo(){
+      const users = readUsers();
+      const email = 'lnhat1938@gmail.com';
+      if(!users.some(u=>u.email === email)){
+        users.push({ name:'Minh Nhật', phone:'0707193002', email, pass:'minhnhat' });
+        writeUsers(users);
+        console.log('Đã tạo: lnhat1938@gmail.com / minhnhat');
+      }
+    })();
+
+    // ==== Đăng ký ====
+    regForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const user = normalize({
+        name:  document.getElementById('regName').value,
+        phone: document.getElementById('regPhone').value,
+        email: document.getElementById('regEmail').value,
+        pass:  document.getElementById('regPass').value
+      });
+      const users = readUsers();
+      if(users.some(u=>u.email === user.email)){
+        alert('Email đã tồn tại. Vui lòng dùng email khác hoặc đăng nhập.');
+        return;
+      }
+      users.push(user); writeUsers(users);
+      localStorage.setItem(TOKEN_KEY, JSON.stringify({ email:user.email, name:user.name }));
+      location.href = 'booking.html';
+    });
+
+    // ==== Đăng nhập ====
+    loginForm.addEventListener('submit', e=>{
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.toLowerCase().trim();
+      const pass  = document.getElementById('loginPass').value.trim();
+      const users = readUsers();
+      const user = users.find(u => u.email === email && u.pass === pass);
+      if(!user){
+        // Debug nhanh nếu cần:
+        // console.log('users=', users);
+        alert('Sai email hoặc mật khẩu. Bạn có thể đăng ký tài khoản mới.');
+        return;
+      }
+      localStorage.setItem(TOKEN_KEY, JSON.stringify({ email:user.email, name:user.name }));
+      location.href = 'booking.html';
+    });
+
+    // Tự điền demo (không bắt buộc)
+    document.addEventListener('DOMContentLoaded', ()=>{
+      const e = document.getElementById('loginEmail');
+      const p = document.getElementById('loginPass');
+      if(e && p){ e.value = 'lnhat1938@gmail.com'; p.value = 'minhnhat'; }
+    });
+  </script>
+
+</body>
+</html>

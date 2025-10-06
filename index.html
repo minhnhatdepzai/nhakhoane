@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NHA KHOA NHẬT</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Thanh top -->
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <img src="image/logo.png" alt="Nha Khoa Nhat" class="logo-img" />
+        <span class="brand">NHA KHOA NHẬT</span>
+      </a>
+      <nav class="menu">
+        <a href="#about">Giới thiệu</a>
+        <a href="dichvu/service.html">Dịch vụ</a>
+        <a href="#price">Bảng giá</a>
+        <a href="#news">Tin tức</a>
+        <a href="#reward">Tri ân</a>
+        <a class="btn-apt" href="booking/auth.html">ĐẶT HẸN</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Nhạc nền -->
+  <button id="musicToggle" class="music-btn" aria-label="Bật/Tắt nhạc">🔊 Bật nhạc</button>
+  <audio id="bgm" src="music/nhac.mp3" preload="auto" loop></audio>
+
+  <!-- Hero Slider -->
+  <section class="hero">
+    <div id="slider" class="slider">
+      <!-- Slides sẽ được JS chèn vào -->
+      <button id="prev" class="nav-btn prev" aria-label="Ảnh trước">‹</button>
+      <button id="next" class="nav-btn next" aria-label="Ảnh sau">›</button>
+    </div>
+  </section>
+
+  <!-- Về Nha Khoa Kim -->
+  <section id="about" class="about container">
+    <div class="about-text">
+      <h2>Về Nha Khoa Nhật</h2>
+      <p>
+        Chuỗi phòng khám nha khoa uy tín với đội ngũ Bác sĩ điều trị giỏi, chăm sóc tận tâm
+        và kết quả nụ cười đẹp. Hệ thống phòng khám phủ khắp nhiều tỉnh thành, sẵn sàng phục vụ nhanh chóng, thuận tiện.
+      </p>
+      <ul class="ticks">
+        <li>Đối tác học thuật quốc tế</li>
+        <li>100% Bác sĩ có chứng chỉ hành nghề</li>
+        <li>Phòng tiệt khuẩn một chiều</li>
+        <li>Quy trình tiêu chuẩn Sở Y tế</li>
+      </ul>
+    </div>
+    <div class="about-media">
+      <img class="zoom" src="image/about.jpg" alt="Gia đình tươi cười" />
+    </div>
+  </section>
+
+  <!-- Sự khác biệt -->
+  <section class="diff">
+    <div class="container">
+      <h2 class="section-title">SỰ KHÁC BIỆT Ở NHA KHOA KIM</h2>
+      <div id="diffList" class="card-grid">
+        <!-- Card ảnh + tiêu đề sẽ do JS render -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Cảm nhận khách hàng -->
+  <section class="reviews">
+    <div class="container">
+      <h2 class="section-title">CẢM NHẬN CỦA KHÁCH HÀNG</h2>
+      <div class="card-row">
+        <figure class="card">
+          <img class="zoom" src="image/kh1.jpg" alt="Khách hàng 1" />
+          <figcaption>Nụ cười tự tin</figcaption>
+        </figure>
+        <figure class="card">
+          <img class="zoom" src="image/kh2.jpg" alt="Khách hàng 2" />
+          <figcaption>Phục hồi thẩm mỹ</figcaption>
+        </figure>
+        <figure class="card">
+          <img class="zoom" src="image/kh3.jpg" alt="Khách hàng 3" />
+          <figcaption>Niềng răng hiệu quả</figcaption>
+        </figure>
+        <figure class="card">
+          <img class="zoom" src="image/kh4.jpg" alt="Khách hàng 4" />
+          <figcaption>Chăm sóc nhẹ nhàng</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Tin tức & khuyến mãi -->
+  <section id="news" class="news"></section>
+    <section class="news">
+      <div class="container">
+        <h2 class="section-title">TIN TỨC & KHUYẾN MÃI</h2>
+
+        <div class="news-grid">
+          <!-- Bài nổi bật bên trái -->
+          <article id="newsMain" class="news-main"></article>
+
+          <!-- Danh sách bài bên phải -->
+          <aside id="newsList" class="news-side"></aside>
+        </div>
+      </div>
+    </section>
+  </section>
+
+
+  <!-- Liên hệ / footer -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <p>Hotline: <a href="tel:19006899">1900 6899</a> • Email: lnhat1938@gmail.com</p>
+      <p>© 2025 Nha Khoa Nhật</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  
+</body>
+</html>
