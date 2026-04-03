@@ -1,4 +1,4 @@
-// ===== Data (ảnh trong thư mục image/) =====
+// banner
 const sliderImages = [
   {src: "image/1.jpg", alt: "Trồng răng Implant"},
   {src: "image/2.jpg", alt: "Niềng răng thẩm mỹ"},
@@ -6,13 +6,13 @@ const sliderImages = [
 ];
 
 
-// ===== News data (ảnh nằm trong /image/) =====
+// tin tức
 const newsData = [
   {
     id: 1,
     title: "An toàn trên ghế nha khoa – An tâm trên mọi chặng đường",
     date: "2025-09-24",
-    img: "image/kh1.jpg",   // ảnh lớn bên trái
+    img: "image/kh1.jpg",
     href: "#"
   },
   {
@@ -46,7 +46,7 @@ const newsData = [
 ];
 
 
-
+// sự khác biệt
 const differences = [
   {
     img: "image/diff-1.jpg",
@@ -65,29 +65,30 @@ const differences = [
   }
 ];
 
-// ===== Helper =====
 const $ = (sel, root = document) => root.querySelector(sel);
 const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-// ===== Slider =====
-const sliderEl = $("#slider");
-let slideIndex = 0, timer = null;
+// 
+const sliderEl = $("#slider");// chỗ hiển thị các banner
+let slideIndex = 0, timer = 3000;
 
+// Tạo thẻ html ảnh gắn lên web (ở đây là banner)
 function renderSlides(){
-  sliderImages.forEach((item, i) => {
-    const wrap = document.createElement("div");
+  sliderImages.forEach((item, i) => {   // duyệt qua từng item trong banner 
+    const wrap = document.createElement("div");  //Tạo ra 1 hộp divtrong html
     wrap.className = "slide" + (i === 0 ? " active" : "");
     const img = document.createElement("img");
-    img.src = item.src; img.alt = item.alt; img.loading = "lazy"; img.className = "zoom";
+    img.src = item.src; img.alt = item.alt; img.loading = "lazy"; img.className = "zoom";// gắn đường dẫn, mô tả tải ảnh cần thiết và phóng to ảnh
     wrap.appendChild(img);
-    sliderEl.appendChild(wrap);
+    sliderEl.appendChild(wrap); // đưa wrap vào slider trong web
   });
 }
 
+// hàm di chuyển ảnh trong banner
 function go(n){
-  const slides = $$(".slide", sliderEl);
-  slideIndex = (n + slides.length) % slides.length;
-  slides.forEach((s,i)=> s.classList.toggle("active", i === slideIndex));
+  const slides = $$(".slide", sliderEl); // lấy danh sách ảnh
+  slideIndex = (n + slides.length) % slides.length;  //n là stt mik muốn chuyển đến, nếu đang ở ảnh cuối thì quay lại đầu và ngược lại
+  slides.forEach((s,i)=> s.classList.toggle("active", i === slideIndex)); //bật active nếu bằng slideindex, còn lại ẩn
 }
 function next(){ go(slideIndex + 1); }
 function prev(){ go(slideIndex - 1); }
@@ -100,13 +101,13 @@ function resetAuto(){ startAuto(); }
 $("#next").addEventListener("click", () => { next(); resetAuto(); });
 $("#prev").addEventListener("click", () => { prev(); resetAuto(); });
 
-// Keyboard arrows (optional)
+// dùng keyboads để control buttons
 window.addEventListener("keydown", e=>{
   if(e.key === "ArrowRight"){ next(); resetAuto(); }
   else if(e.key === "ArrowLeft"){ prev(); resetAuto(); }
 });
 
-// ===== Render "Sự khác biệt" từ JS =====
+// Sự khác biệt   
 function renderDifferences(){
   const list = $("#diffList");
   differences.forEach(d => {
@@ -124,12 +125,12 @@ function renderDifferences(){
 }
 
 
-function fmtDate(iso){ return new Date(iso).toLocaleDateString('vi-VN'); }
+function fmtDate(iso){ return new Date(iso).toLocaleDateString('vi-VN'); }// đổi ngày tháng theo chuẩn việt từ y-m-d thành d-m-y
 
 function renderNews(){
-  if(!newsData?.length) return;
+  if(!newsData?.length) return;   //nếu danh sách trống thì không làm gì cả, ? để tránh lỗi không tồn tại biến
 
-  // Bài nổi bật (lấy phần tử đầu)
+  // Tin tức
   const main = newsData[0];
   const mainHtml = `
     <a href="${main.href}">
@@ -145,8 +146,8 @@ function renderNews(){
 
   // Danh sách bên phải (các phần tử còn lại)
   const sideWrap = document.getElementById('newsList');
-  sideWrap.innerHTML = '';
-  newsData.slice(1).forEach(n=>{
+  sideWrap.innerHTML = '';   //xóa hết nội dung cũ trong newlist nếu có
+  newsData.slice(1).forEach(n=>{     //slice(1) là bỏ qua phần tử đầu tiên 0 vì nó đã hiện bên trái
     const item = document.createElement('a');
     item.href = n.href;
     item.className = 'news-item';
@@ -159,11 +160,6 @@ function renderNews(){
     sideWrap.appendChild(item);
   });
 }
-
-
-
-
-
 
 
 // ===== Music Autoplay (fallback nếu bị chặn) =====
@@ -193,7 +189,6 @@ document.addEventListener("DOMContentLoaded", async ()=>{
   renderDifferences();
   renderNews();
   startAuto();
-  // cố gắng phát ngay
   tryPlay();
 });
 

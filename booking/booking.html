@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Đặt lịch - Nha Khoa Nhật</title>
-  <!-- dùng chung style của index -->
+  <title>Đặt lịch - Nha Khoa</title>
+  <!-- dùng chung style của site -->
   <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="../chatbot.css" />
+
   <!-- style riêng cho flow đặt lịch -->
   <link rel="stylesheet" href="booking.css" />
 </head>
@@ -14,12 +16,12 @@
   <header class="topbar">
     <div class="container">
       <a class="logo" href="../index.html">
-        <img src="../image/logo.png" alt="Nha Khoa Nhật" class="logo-img" />
-        <span class="brand">NHA KHOA NHẬT</span>
+        <img src="../image/logo.png" alt="Nha Khoa" class="logo-img" />
+        <span class="brand">NHA KHOA</span>
       </a>
       <nav class="menu">
         <a href="../index.html#about">Giới thiệu</a>
-        <a href="../dichvu/service.html#services">Dịch vụ</a>
+        <a href="../dichvu/service.html">Dịch vụ</a>
         <a href="../index.html#price">Bảng giá</a>
         <a href="../index.html#news">Tin tức</a>
         <a href="../index.html#reward">Tri ân</a>
@@ -32,16 +34,17 @@
   <div class="summary-bar">
     <div class="container summary-inner">
       <div class="pill-sum" id="summaryBar">
-        <span id="sumService">Dịch vụ</span>
+        <span id="sumService">Chưa chọn dịch vụ</span>
         <span>•</span>
-        <span id="sumFormat">Hình thức</span>
+        <span id="sumFormat">Chưa chọn hình thức</span>
         <span>•</span>
-        <span id="sumBranch">Chi nhánh</span>
+        <span id="sumBranch">Chưa chọn chi nhánh</span>
         <span>•</span>
-        <span id="sumDate">Ngày</span>
+        <span id="sumDate">Chưa chọn ngày</span>
       </div>
       <div class="top-actions">
-        <button id="editAll" class="icon-btn" title="Sửa lựa chọn">✎</button>
+        <button id="musicToggle" class="icon-btn" title="Bật / tắt nhạc thư giãn">♫</button>
+        <button id="editAll" class="icon-btn" title="Chọn lại từ đầu">✎</button>
         <div class="user-pill" id="userName">Khách</div>
       </div>
     </div>
@@ -51,15 +54,19 @@
     <!-- left sidebar -->
     <aside class="left-rail" id="leftRail">
       <div class="lr-head">
-        <button id="backStep" class="icon-btn">←</button>
+        <button id="backStep" class="icon-btn" title="Quay lại bước trước">←</button>
         <div>
           <div class="lr-title" id="lrTitle">Chọn dịch vụ nha khoa</div>
           <div class="lr-lang">VI</div>
         </div>
       </div>
-      <p class="lr-desc" id="lrDesc">Hãy chọn loại dịch vụ bạn cần trước khi đặt lịch.</p>
+      <p class="lr-desc" id="lrDesc">
+        Hãy chọn loại dịch vụ bạn cần trước khi đặt lịch.
+      </p>
       <div class="lr-progress"><div id="lrBar" class="lr-bar"></div></div>
-      <div class="lr-step">Bước <span id="lrStep">1</span>/4</div>
+      <div class="lr-step">
+        Bước <span id="lrStep">1</span>/5
+      </div>
     </aside>
 
     <!-- main content -->
@@ -67,25 +74,34 @@
       <!-- Step 1 -->
       <div class="panel" data-step="1">
         <h1 class="panel-title">Bạn cần dịch vụ nha khoa nào?</h1>
+        <p class="muted" style="margin-bottom:12px">
+          Hệ thống sẽ gợi ý chi phí và thời gian phù hợp theo dịch vụ bạn chọn.
+        </p>
         <div class="grid-cards" id="serviceList"></div>
       </div>
 
       <!-- Step 2 -->
       <div class="panel" data-step="2" hidden>
         <h1 class="panel-title">Bạn muốn hình thức khám nào?</h1>
+        <p class="muted" style="margin-bottom:12px">
+          Có thể khám trực tiếp tại phòng khám, tư vấn online hoặc ưu tiên trường hợp cấp cứu.
+        </p>
         <div class="grid-cards" id="formatList"></div>
       </div>
 
       <!-- Step 3 -->
       <div class="panel" data-step="3" hidden>
         <h1 class="panel-title">Bạn muốn khám ở đâu?</h1>
+        <p class="muted" style="margin-bottom:12px">
+          Chọn tỉnh/thành và chi nhánh thuận tiện nhất cho bạn.
+        </p>
         <div class="grid2">
           <div>
-            <label>Tỉnh/Thành phố</label>
+            <label for="citySel">Tỉnh/Thành phố</label>
             <select id="citySel"></select>
           </div>
           <div>
-            <label>Chi nhánh</label>
+            <label for="branchSel">Chi nhánh</label>
             <select id="branchSel"></select>
           </div>
         </div>
@@ -97,16 +113,24 @@
       <!-- Step 4 -->
       <div class="panel" data-step="4" hidden>
         <h1 class="panel-title">Chọn ngày khám</h1>
+        <p class="muted" style="margin-bottom:12px">
+          Lịch được mở cho 14 ngày tới. Bạn có thể xem gợi ý ngày ít đông hơn.
+        </p>
         <div id="calendarWrap" class="calendar-wrap"></div>
         <div class="panel-actions">
-          <button class="primary" id="findSessions">Tìm lịch</button>
+          <button class="primary" id="findSessions">Tìm lịch phù hợp</button>
         </div>
       </div>
 
       <!-- Step 5 -->
       <div class="panel" data-step="5" hidden>
         <div class="list-head">
-          <div class="list-title">Kết quả lịch hẹn</div>
+          <div>
+            <div class="list-title">Kết quả lịch hẹn</div>
+            <div class="muted" style="font-size:13px" id="resultHint">
+              Hệ thống gợi ý các khung giờ ít đông, bạn có thể chọn khung giờ phù hợp.
+            </div>
+          </div>
           <div class="sort">
             Sắp xếp:
             <select id="sortSel">
@@ -120,9 +144,28 @@
     </section>
   </main>
 
+  <!-- Modal xác nhận đặt lịch -->
+  <div id="confirmModal" class="face-modal hidden" aria-hidden="true">
+    <div class="face-dialog">
+      <h2>Xác nhận đặt lịch</h2>
+      <p id="confirmText" style="margin-bottom:10px"></p>
+      <p class="muted" style="font-size:13px">
+        Đây là bản demo: hệ thống không gửi SMS thật, nhưng bạn có thể dùng màn hình này để trình bày flow đặt lịch.
+      </p>
+      <div class="face-actions">
+        <button id="confirmClose" class="btn-ghost">Đóng</button>
+        <button id="confirmOk" class="primary">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nhạc thư giãn (tùy chọn, nếu không có file thì trình duyệt tự bỏ qua) -->
+  <audio id="bgMusic" src="../music/nhac.mp3" loop></audio>
+
   <footer class="booking-footer">
-    © 2025 Nha Khoa Nhật • Demo đặt lịch học JS
+    © 2025 Nha Khoa
   </footer>
+  <script src="../js/chatbot.js" defer></script>
 
   <script src="booking.js"></script>
 </body>

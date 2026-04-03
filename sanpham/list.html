@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sản phẩm - Nha Khoa Nhật</title>
+  <link rel="stylesheet" href="../style.css" />
+  <link rel="stylesheet" href="product.css" />
+  <link rel="stylesheet" href="../chatbot.css" />
+
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <a class="logo" href="../index.html">
+        <img src="../image/logo.png" alt="Nha Khoa Nhật" class="logo-img" />
+        <span class="brand">NHA KHOA NHẬT</span>
+      </a>
+      <nav class="menu">
+        <a href="../index.html#about">Giới thiệu</a>
+        <a href="../dichvu/service.html">Dịch vụ</a>
+        <a href="../sanpham/list.html">Bảng giá</a>
+        <a href="../index.html#news">Tin tức</a>
+        <a class="btn-apt" href="../booking/auth.html">ĐẶT HẸN</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="padding:28px 0">
+    <h1 class="section-title" style="text-align:left">Sản phẩm</h1>
+    <div id="prodGrid" class="prod-grid"></div>
+  </main>
+
+  <footer class="footer"><div class="container"><p>© 2025 Nha Khoa Nhật</p></div></footer>
+
+  <script src="product.js"></script>
+  <script src="../js/chatbot.js" defer></script>
+
+  <script>
+    const grid = document.getElementById('prodGrid');
+    function fmt(n){ return n.toLocaleString('vi-VN') + ' đ'; }
+
+    function cardTemplate(p){
+      const img = p.images?.[0] || '../image/1.jpg';
+      return `
+      <article class="p-card">
+        <div class="p-media">
+          <img src="${img}" alt="${p.name}">
+          <div class="p-overlay">
+            <ul>
+              <li><strong>Mã:</strong> ${p.code}</li>
+              <li><strong>Bảo hành:</strong> ${p.warranty}</li>
+              <li><strong>Hãng sản xuất:</strong> ${p.brand}</li>
+              <li><strong>Xuất xứ:</strong> ${p.origin}</li>
+            </ul>
+            <a class="p-btn" href="detail.html?id=${p.id}">Xem chi tiết</a>
+          </div>
+        </div>
+        <div class="p-info">
+          <h3 class="p-name">${p.name}</h3>
+          <div class="p-prices">
+            <span class="p-price">${fmt(p.price)}</span>
+            ${p.oldPrice ? `<span class="p-old">${fmt(p.oldPrice)}</span>` : ''}
+          </div>
+        </div>
+      </article>`;
+    }
+
+    // render
+    grid.innerHTML = PRODUCTS.map(cardTemplate).join('');
+  </script>
+</body>
+</html>

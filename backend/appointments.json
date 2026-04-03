@@ -1,0 +1,52 @@
+[
+  {
+    "id": 1,
+    "name": "nhat",
+    "service": "Niềng răng – Chỉnh nha",
+    "format": "Khám trực tiếp tại phòng khám",
+    "branch": "Nha Khoa Nhật - Quận 1 (Nguyễn Thị Minh Khai)",
+    "date": "2025-12-01",
+    "time": "10:30",
+    "created_at": "2025-12-01T11:00:09"
+  },
+  {
+    "id": 3,
+    "name": "nhat",
+    "email": "b@gmail.com",
+    "phone": "",
+    "service": "Niềng răng – Chỉnh nha",
+    "format": "Khám trực tiếp tại phòng khám",
+    "branch": "Nha Khoa Nhật - Quận 1 (Nguyễn Thị Minh Khai)",
+    "city": "hcm",
+    "date": "2025-12-25",
+    "time": "09:00",
+    "doctor": "BS. Nhật",
+    "fee": 250000,
+    "created_at": "2025-12-02 09:34"
+  },
+  {
+    "_id": "694101a97293ef983de9d8c5",
+    "id_lich_hen": "LH003",
+    "id_benh_nhan": "6937a6dfd6e640c6452cfc6c",
+    "id_bac_si": "6927bda3e08c400ce85eeba0",
+    "thoi_gian_hen": "2025-12-30T07:00:00+00:00",
+    "ly_do_kham": "Lấy cao răng + đánh bóng",
+    "trang_thai": "ChoXacNhan",
+    "createdAt": "2025-12-16T06:52:25.462000+00:00",
+    "updatedAt": "2025-12-16T08:07:55.570000+00:00",
+    "__v": 0,
+    "name": "nhat",
+    "email": "b@gmail.com",
+    "phone": "",
+    "service": "Lấy cao răng + đánh bóng",
+    "format": "Tư vấn online (Video/Chat)",
+    "branch": "Nha Khoa Nhật - Quận 1 (Nguyễn Thị Minh Khai)",
+    "city": "hcm",
+    "doctor": "BS. Minh",
+    "fee": 250000,
+    "created_at": "2025-12-16 15:07",
+    "date": "2026-01-05",
+    "time": "09:00",
+    "id": "LH003"
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "group": "Khám",
+    "service_name": "Khám & tư vấn tổng quát",
+    "price_min": 150000,
+    "price_max": 300000,
+    "note": "Tùy gói chụp phim",
+    "order": 1
+  },
+  {
+    "id": 2,
+    "group": "Tổng quát",
+    "service_name": "Lấy cao răng + đánh bóng",
+    "price_min": 250000,
+    "price_max": 500000,
+    "note": "Tùy mức độ cao răng",
+    "order": 2
+  },
+  {
+    "id": 3,
+    "group": "Điều trị",
+    "service_name": "Trám răng sâu thẩm mỹ",
+    "price_min": 300000,
+    "price_max": 700000,
+    "note": "Tùy vị trí và vật liệu",
+    "order": 3
+  },
+  {
+    "id": 4,
+    "group": "Thẩm mỹ",
+    "service_name": "Tẩy trắng răng",
+    "price_min": 800000,
+    "price_max": 2000000,
+    "note": "Có thể kèm máng duy trì",
+    "order": 4
+  },
+  {
+    "id": 5,
+    "group": "Chỉnh nha",
+    "service_name": "Tư vấn niềng răng",
+    "price_min": 300000,
+    "price_max": 500000,
+    "note": "Chưa gồm phí niềng",
+    "order": 5
+  },
+  {
+    "id": 6,
+    "group": "Implant",
+    "service_name": "Khám – tư vấn Implant",
+    "price_min": 500000,
+    "price_max": 800000,
+    "note": "Chưa gồm trụ & mão",
+    "order": 6
+  },
+  {
+    "id": 7,
+    "group": "Tiểu phẫu",
+    "service_name": "Nhổ răng khôn",
+    "price_min": 900000,
+    "price_max": 2500000,
+    "note": "Tùy mức độ mọc lệch",
+    "order": 7
+  },
+  {
+    "id": 8,
+    "group": "Điều trị",
+    "service_name": "Điều trị tủy",
+    "price_min": 700000,
+    "price_max": 2000000,
+    "note": "Tùy số ống tủy",
+    "order": 8
+  }
+]

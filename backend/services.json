@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "name": "Khám & tư vấn tổng quát",
+    "category": "Tổng quát",
+    "short_desc": "Khám răng, nướu và tư vấn phác đồ điều trị.",
+    "base_price": 150000,
+    "unit": "lần",
+    "tag": "Phổ biến",
+    "active": true,
+    "order": 1
+  },
+  {
+    "id": 2,
+    "name": "Lấy cao răng + đánh bóng",
+    "category": "Tổng quát",
+    "short_desc": "Làm sạch cao răng, mảng bám bằng sóng siêu âm.",
+    "base_price": 250000,
+    "unit": "lần",
+    "tag": "Đề xuất",
+    "active": true,
+    "order": 2
+  },
+  {
+    "id": 3,
+    "name": "Trám răng sâu thẩm mỹ",
+    "category": "Điều trị",
+    "short_desc": "Trám Composite màu giống răng thật.",
+    "base_price": 400000,
+    "unit": "răng",
+    "tag": "Thẩm mỹ",
+    "active": true,
+    "order": 3
+  },
+  {
+    "id": 4,
+    "name": "Tẩy trắng răng",
+    "category": "Thẩm mỹ",
+    "short_desc": "Tẩy trắng giảm ê buốt, trắng sáng rõ rệt.",
+    "base_price": 1000000,
+    "unit": "ca",
+    "tag": "Ưa chuộng",
+    "active": true,
+    "order": 4
+  },
+  {
+    "id": 5,
+    "name": "Niềng răng – Chỉnh nha",
+    "category": "Chỉnh nha",
+    "short_desc": "Đánh giá và lên lộ trình niềng.",
+    "base_price": 300000,
+    "unit": "lần khám",
+    "tag": "Lộ trình dài",
+    "active": true,
+    "order": 5
+  },
+  {
+    "id": 6,
+    "name": "Cấy ghép Implant (khám)",
+    "category": "Implant",
+    "short_desc": "Khám và tư vấn phục hồi Implant.",
+    "base_price": 500000,
+    "unit": "lần",
+    "tag": "Cao cấp",
+    "active": true,
+    "order": 6
+  },
+  {
+    "id": 7,
+    "name": "Nhổ răng khôn",
+    "category": "Tiểu phẫu",
+    "short_desc": "Nhổ răng khôn (tùy mức độ mọc lệch).",
+    "base_price": 1200000,
+    "unit": "răng",
+    "tag": "Phổ biến",
+    "active": true,
+    "order": 7
+  },
+  {
+    "id": 8,
+    "name": "Điều trị tủy",
+    "category": "Điều trị",
+    "short_desc": "Lấy tủy – trám bít ống tủy.",
+    "base_price": 900000,
+    "unit": "răng",
+    "tag": "Quan trọng",
+    "active": true,
+    "order": 8
+  }
+]

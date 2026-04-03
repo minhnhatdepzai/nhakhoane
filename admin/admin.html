@@ -1,0 +1,437 @@
+<!DOCTYPE html> 
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin - Nha Khoa</title>
+    <link rel="stylesheet" href="../style.css" />
+    <link rel="stylesheet" href="../chatbot.css" />
+    <link rel="stylesheet" href="../booking/booking.css" />
+    <style>
+      body {
+        background: #05060a;
+        color: #e5e7f2;
+      }
+      .admin-wrap {
+        max-width: 1200px;
+        margin: 96px auto 40px;
+        padding: 0 16px 40px;
+      }
+      .admin-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+      .admin-tabs {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 16px;
+        flex-wrap: wrap;
+      }
+      .admin-tabs button {
+        border-radius: 999px;
+        border: 1px solid #2a2d36;
+        background: #11141d;
+        color: #e5e7f2;
+        padding: 6px 14px;
+        cursor: pointer;
+        font-size: 14px;
+      }
+      .admin-tabs button.active {
+        background: #f43b5b;
+        border-color: #f43b5b;
+      }
+      .admin-panel {
+        display: none;
+        border-radius: 16px;
+        background: #0a0d16;
+        border: 1px solid #262a36;
+        padding: 16px;
+        margin-bottom: 24px;
+      }
+      .admin-panel.show {
+        display: block;
+      }
+      .admin-panel h2 {
+        font-size: 18px;
+        margin: 0 0 12px;
+      }
+      .admin-panel h3 {
+        font-size: 15px;
+        margin: 16px 0 8px;
+      }
+      table.admin-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      table.admin-table th,
+      table.admin-table td {
+        border-bottom: 1px solid #262a36;
+        padding: 6px 4px;
+        text-align: left;
+      }
+      table.admin-table th {
+        font-weight: 600;
+        color: #aeb7cc;
+      }
+      .admin-actions button {
+        margin-right: 4px;
+        margin-bottom: 2px;
+      }
+      .admin-form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 8px;
+      }
+      .admin-form-grid label {
+        display: block;
+        font-size: 12px;
+        opacity: 0.8;
+        margin-bottom: 2px;
+      }
+      .admin-form-grid input,
+      .admin-form-grid textarea,
+      .admin-form-grid select {
+        width: 100%;
+        background: #05060a;
+        border-radius: 8px;
+        border: 1px solid #262a36;
+        color: #e5e7f2;
+        padding: 6px 8px;
+        font-size: 13px;
+      }
+      textarea {
+        resize: vertical;
+        min-height: 60px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <div class="container">
+        <a class="logo" href="../index.html">
+          <img src="../image/logo.png" alt="Nha Khoa Nhật" class="logo-img" />
+          <span class="brand">NHA KHOA NHẬT</span>
+        </a>
+        <nav class="menu">
+          <a href="../index.html#about">Giới thiệu</a>
+          <a href="../dichvu/service.html#services">Dịch vụ</a>
+          <a href="../index.html#price">Bảng giá</a>
+          <a href="../index.html#news">Tin tức</a>
+          <a class="btn-apt" href="../booking/auth.html">Đăng xuất</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="admin-wrap">
+      <div class="admin-header">
+        <div>
+          <h1 style="font-size:22px;margin:0 0 4px;">Bảng điều khiển Admin</h1>
+          <p style="margin:0;font-size:13px;color:#aeb7cc;">
+            Quản lý lịch khám, dịch vụ, bảng giá, tin tức và tài khoản người dùng của Nha Khoa Nhật.
+          </p>
+        </div>
+        <div id="adminInfo" style="font-size:13px;color:#aeb7cc;"></div>
+      </div>
+
+      <div class="admin-tabs">
+        <button id="tabApt" class="active">Lịch khám</button>
+        <button id="tabUsers">Tài khoản &amp; phân quyền</button>
+        <button id="tabSvc">Dịch vụ &amp; bảng giá</button>
+        <button id="tabNews">Tin tức</button>
+      </div>
+
+      <!-- PANEL LỊCH HẸN -->
+      <section id="panelApt" class="admin-panel show">
+        <h2>Lịch khám</h2>
+        <p style="font-size:13px;color:#aeb7cc;">
+          Danh sách lịch đã được khách đặt online hoặc thêm tại quầy. Có thể chỉnh sửa, xóa hoặc thêm lịch mới.
+        </p>
+
+        <h3>Thêm lịch hẹn mới (khách đến trực tiếp)</h3>
+        <form id="aptForm" class="admin-form-grid" autocomplete="off">
+          <div>
+            <label>Họ tên</label>
+            <input id="aptName" />
+          </div>
+          <div>
+            <label>Số điện thoại</label>
+            <input id="aptPhone" />
+          </div>
+          <div>
+            <label>Email</label>
+            <input id="aptEmail" />
+          </div>
+          <div>
+            <label>Dịch vụ</label>
+            <input id="aptService" placeholder="Ví dụ: Tẩy trắng răng" />
+          </div>
+          <div>
+            <label>Hình thức</label>
+            <input id="aptFormat" placeholder="Offline / Online" />
+          </div>
+          <div>
+            <label>Thành phố / Chi nhánh</label>
+            <input id="aptBranch" placeholder="HCM - Quận 1" />
+          </div>
+          <div>
+            <label>Ngày</label>
+            <input id="aptDate" type="date" />
+          </div>
+          <div>
+            <label>Giờ</label>
+            <input id="aptTime" type="time" />
+          </div>
+          <div>
+            <label>Bác sĩ</label>
+            <input id="aptDoctor" />
+          </div>
+          <div>
+            <label>Ước tính phí (đ)</label>
+            <input id="aptFee" type="number" min="0" />
+          </div>
+          <div style="align-self:end;">
+            <button type="submit" class="primary">Lưu lịch</button>
+          </div>
+        </form>
+
+        <h3 style="margin-top:20px;">Danh sách lịch hẹn</h3>
+        <div style="overflow:auto;">
+          <table class="admin-table" id="aptTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Khách</th>
+                <th>Dịch vụ</th>
+                <th>Chi nhánh</th>
+                <th>Thời gian</th>
+                <th>BS</th>
+                <th>Phí (đ)</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL TÀI KHOẢN & PHÂN QUYỀN -->
+      <section id="panelUsers" class="admin-panel">
+        <h2>Tài khoản &amp; phân quyền</h2>
+        <p style="font-size:13px;color:#aeb7cc;">
+          Quản lý tài khoản đăng nhập, vai trò (role) và quyền thao tác lịch hẹn (thêm / sửa / xóa lịch).
+          Dữ liệu demo được lưu trên <strong>localStorage (nk_users)</strong>.
+        </p>
+
+        <h3>Thêm / sửa tài khoản</h3>
+        <form id="userForm" class="admin-form-grid" autocomplete="off">
+          <input type="hidden" id="userId" />
+          <div>
+            <label>Họ tên</label>
+            <input id="userName" />
+          </div>
+          <div>
+            <label>Email (dùng để đăng nhập)</label>
+            <input id="userEmail" type="email" required />
+          </div>
+          <div>
+            <label>Số điện thoại</label>
+            <input id="userPhone" />
+          </div>
+          <div>
+            <label>Mật khẩu</label>
+            <input id="userPass" type="password" placeholder="Nhập mật khẩu / để trống nếu không đổi" />
+          </div>
+          <div>
+            <label>Vai trò (role)</label>
+            <select id="userRole">
+              <option value="user">User thường</option>
+              <option value="staff">Nhân viên (quản lý lịch)</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+          </div>
+          <div style="align-self:end;">
+            <label style="display:flex;align-items:center;gap:6px;font-size:12px;">
+              <input type="checkbox" id="userCanApt" />
+              Có quyền thêm/sửa/xóa lịch hẹn
+            </label>
+          </div>
+          <div style="align-self:end;">
+            <button type="submit" class="primary">Lưu tài khoản</button>
+          </div>
+        </form>
+
+        <h3 style="margin-top:20px;">Danh sách tài khoản</h3>
+        <div style="overflow:auto;">
+          <table class="admin-table" id="userTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Họ tên</th>
+                <th>Email</th>
+                <th>SĐT</th>
+                <th>Role</th>
+                <th>Quyền lịch hẹn</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL DỊCH VỤ + BẢNG GIÁ -->
+      <section id="panelSvc" class="admin-panel">
+        <h2>Dịch vụ &amp; bảng giá</h2>
+
+        <h3>Thêm / sửa dịch vụ</h3>
+        <form id="svcForm" class="admin-form-grid" autocomplete="off">
+          <div>
+            <label>Tên dịch vụ</label>
+            <input id="svcName" required />
+          </div>
+          <div>
+            <label>Nhóm / Chuyên khoa</label>
+            <input id="svcCategory" placeholder="Thẩm mỹ, Implant..." />
+          </div>
+          <div>
+            <label>Mô tả ngắn</label>
+            <input id="svcDesc" />
+          </div>
+          <div>
+            <label>Giá từ (đ)</label>
+            <input id="svcPrice" type="number" min="0" />
+          </div>
+          <div>
+            <label>Đơn vị</label>
+            <input id="svcUnit" placeholder="ca / răng / hàm..." />
+          </div>
+          <div>
+            <label>Tag hiển thị</label>
+            <input id="svcTag" placeholder="Ưa chuộng, Thẩm mỹ..." />
+          </div>
+          <div>
+            <label>Thứ tự hiển thị</label>
+            <input id="svcOrder" type="number" min="1" />
+          </div>
+          <div style="align-self:end;">
+            <button type="submit" class="primary">Thêm dịch vụ</button>
+          </div>
+        </form>
+
+        <div style="overflow:auto;margin-top:10px;">
+          <table class="admin-table" id="svcTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tên dịch vụ</th>
+                <th>Nhóm</th>
+                <th>Giá từ</th>
+                <th>Đơn vị</th>
+                <th>Tag</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:24px;">Bảng giá chi tiết</h3>
+        <form id="priceForm" class="admin-form-grid" autocomplete="off">
+          <div>
+            <label>Nhóm / Hạng mục</label>
+            <input id="prGroup" placeholder="Nhổ răng, Tẩy trắng..." />
+          </div>
+          <div>
+            <label>Tên dịch vụ trên bảng giá</label>
+            <input id="prName" />
+          </div>
+          <div>
+            <label>Giá tối thiểu</label>
+            <input id="prMin" type="number" min="0" />
+          </div>
+          <div>
+            <label>Giá tối đa</label>
+            <input id="prMax" type="number" min="0" />
+          </div>
+          <div>
+            <label>Ghi chú</label>
+            <input id="prNote" placeholder="Tùy tình trạng răng..." />
+          </div>
+          <div>
+            <label>Thứ tự</label>
+            <input id="prOrder" type="number" min="1" />
+          </div>
+          <div style="align-self:end;">
+            <button type="submit" class="primary">Thêm dòng bảng giá</button>
+          </div>
+        </form>
+
+        <div style="overflow:auto;margin-top:10px;">
+          <table class="admin-table" id="priceTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nhóm</th>
+                <th>Dịch vụ</th>
+                <th>Giá min</th>
+                <th>Giá max</th>
+                <th>Ghi chú</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PANEL TIN TỨC -->
+      <section id="panelNews" class="admin-panel">
+        <h2>Tin tức</h2>
+
+        <h3>Thêm tin tức mới</h3>
+        <form id="newsForm" class="admin-form-grid" autocomplete="off">
+          <div>
+            <label>Tiêu đề</label>
+            <input id="newsTitle" required />
+          </div>
+          <div>
+            <label>Tóm tắt ngắn</label>
+            <input id="newsSummary" />
+          </div>
+          <div>
+            <label>Ảnh (URL, có thể để trống)</label>
+            <input id="newsImage" />
+          </div>
+          <div style="grid-column:1/-1;">
+            <label>Nội dung</label>
+            <textarea id="newsContent"></textarea>
+          </div>
+          <div style="align-self:end;">
+            <button type="submit" class="primary">Đăng tin</button>
+          </div>
+        </form>
+
+        <div style="overflow:auto;margin-top:10px;">
+          <table class="admin-table" id="newsTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tiêu đề</th>
+                <th>Tóm tắt</th>
+                <th>Ngày tạo</th>
+                <th>Thao tác</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

@@ -53,7 +53,13 @@ a{text-decoration:none;color:inherit}
 .panel{max-width:1100px;margin:auto}
 .panel-title{font-size:40px;font-weight:800;margin:6px 0 18px}
 .grid-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.card-opt{background:#101216;border:1px solid #2a2d36;border-radius:14px;padding:18px;cursor:pointer}
+.card-opt{
+  background:#101216;
+  border:1px solid #2a2d36;
+  border-radius:14px;
+  padding:18px;
+  cursor:pointer;
+}
 .card-opt:hover{border-color:#45506a}
 .card-opt .title{font-weight:700;margin-bottom:6px}
 .card-opt .desc{color:var(--muted);font-size:14px}
@@ -89,6 +95,41 @@ select, input{
 
 .booking-footer{border-top:1px solid #2a2d36;background:var(--dark2);text-align:center;color:#c4ccee;padding:14px}
 
+/* ===== Modal face dùng chung (auth + booking) ===== */
+.face-modal{
+  position:fixed; inset:0; z-index:80;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,.6);
+}
+.face-modal.hidden{display:none}
+.face-dialog{
+  width:min(520px,96vw);
+  background:#101216;
+  border-radius:18px;
+  border:1px solid #2a2d36;
+  padding:18px;
+}
+.face-video-wrap{
+  position:relative;
+  border-radius:14px;
+  overflow:hidden;
+  margin:12px 0;
+  background:#000;
+}
+#faceVideo, #faceCanvas{
+  width:100%;
+  display:block;
+}
+#faceCanvas{
+  position:absolute;
+  left:0; top:0;
+}
+.face-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:10px;
+}
+
 /* ===== AUTH (form đăng nhập/đăng ký) ===== */
 .auth-body{background:var(--dark);color:var(--ink)}
 .auth-wrap{display:grid;place-items:center;min-height:calc(100vh - 64px);padding:20px}
@@ -111,3 +152,185 @@ select, input{
   .grid2{grid-template-columns:1fr}
   .panel-title{font-size:32px}
 }
+
+/* ==== Hiệu ứng đẹp hơn cho card đặt lịch, panel, calendar, session ==== */
+
+/* card dịch vụ / hình thức */
+.card-opt{
+  position:relative;
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease, background .18s ease;
+}
+.card-opt .title-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.card-opt .tag{
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  padding:3px 8px;
+  border-radius:999px;
+  background:#111827;
+  border:1px solid #374151;
+  color:#c4d0ff;
+}
+.card-opt .meta{
+  margin-top:8px;
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  font-size:13px;
+  color:#aeb7cc;
+}
+.card-opt.active{
+  border-color:#e11d48;
+  background:radial-gradient(circle at top,#1f2937,#020617);
+  box-shadow:0 16px 32px rgba(0,0,0,.7);
+  transform:translateY(-2px);
+}
+.card-opt::after{
+  content:"";
+  position:absolute;
+  inset:-1px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#fb7185,#f97316,#3b82f6);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .25s ease;
+}
+.card-opt.active::after{opacity:.65}
+
+/* panel transition */
+.panel{
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity .18s ease, transform .18s ease;
+}
+.panel.panel-active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* calendar chips */
+.day{
+  position:relative;
+  border:1px solid #1f2937;
+  background:#020617;
+  font-size:13px;
+  color:#cdd4f6;
+}
+.day small{display:block;opacity:.7;font-size:11px;margin-top:2px}
+.day.muted-weekend{border-style:dashed}
+.chip{
+  position:absolute;
+  bottom:4px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:10px;
+  padding:2px 6px;
+  border-radius:999px;
+  background:#14532d;
+  color:#bbf7d0;
+}
+.chip-soft{
+  background:#0f172a;
+  color:#e5e7eb;
+}
+.day.sel{
+  border-color:#e11d48;
+  box-shadow:0 0 0 1px #e11d48;
+}
+
+/* session card highlight */
+.session-card.session-selected{
+  border-color:#22c55e;
+  box-shadow:0 14px 28px rgba(0,0,0,.6);
+}
+.sm-muted{
+  font-size:12px;
+  color:#9ca3af;
+}
+
+/* ===== Calendar v2 – header + weekday ===== */
+
+.calendar-main{min-height:260px}
+
+.cal-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+
+.cal-nav{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+
+.icon-btn.sm{
+  width:28px;
+  height:28px;
+  padding:0;
+  font-size:16px;
+  border-radius:999px;
+}
+
+.cal-monthyear{
+  font-weight:600;
+  color:#e5e7ff;
+}
+
+.cal-quick{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:13px;
+  color:#9ca3af;
+}
+
+.cal-quick input[type="date"]{
+  background:#020617;
+  border:1px solid #303646;
+  color:#e5e7ff;
+  border-radius:10px;
+  padding:6px 8px;
+  font-size:13px;
+}
+
+.cal-weekdays{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:6px;
+  margin-bottom:4px;
+  font-size:11px;
+  color:#9ca3af;
+  text-align:center;
+}
+.cal-weekdays div{padding-bottom:2px}
+
+/* adjust day cell for new calendar */
+.cal-grid .day{width:100%}
+.day.empty{
+  background:transparent;
+  border:none;
+  cursor:default;
+}
+.day.disabled{
+  opacity:.28;
+  cursor:not-allowed;
+}
+.day.today::after{
+  content:"";
+  position:absolute;
+  width:6px;
+  height:6px;
+  border-radius:999px;
+  background:#22c55e;
+  top:4px;
+  right:4px;
+}
+

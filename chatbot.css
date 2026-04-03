@@ -1,0 +1,235 @@
+/* ==== PANDA CHATBOT WIDGET ==== */
+
+/* Nút tròn icon panda (launcher) */
+#panda-chat-launcher {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: radial-gradient(circle at 30% 20%, #f97316, #991b1b);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  z-index: 9999;
+  padding: 0;
+}
+
+#panda-chat-launcher.dragging {
+  cursor: grabbing;
+}
+
+#panda-chat-launcher img {
+  width: 50px;
+  height: 50px;
+  border-radius: 999px;
+  object-fit: cover;
+  background: #0f172a;
+}
+
+/* Khung chat nổi */
+#panda-chat-window {
+  position: fixed;
+  bottom: 100px;
+  right: 24px;
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  height: 420px;
+  background: #020617;
+  border-radius: 18px;
+  border: 1px solid #1f2937;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 9998;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Ẩn hiện */
+.panda-hidden {
+  display: none !important;
+}
+
+/* Header */
+.panda-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: linear-gradient(135deg, #0f172a, #111827);
+  color: #e5e7eb;
+}
+
+.panda-chat-header-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.panda-chat-header-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #020617;
+  border: 1px solid #1f2937;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.panda-chat-header-avatar img {
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+}
+
+.panda-chat-header-title {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.panda-chat-header-sub {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.panda-chat-header-close {
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Vùng nội dung tin nhắn */
+.panda-chat-messages {
+  flex: 1;
+  padding: 10px 10px 6px;
+  background: radial-gradient(circle at top, #020617, #020617);
+  overflow-y: auto;
+}
+
+/* Bubble cơ bản */
+.panda-msg {
+  max-width: 80%;
+  padding: 8px 10px;
+  border-radius: 14px;
+  margin-bottom: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+/* Bot */
+.panda-msg-bot {
+  background: #0b1120;
+  border: 1px solid #1f2937;
+  color: #e5e7eb;
+  margin-right: auto;
+}
+
+/* User */
+.panda-msg-user {
+  background: #22c55e;
+  color: #022c22;
+  margin-left: auto;
+}
+
+/* Tag nhỏ dưới bubble bot */
+.panda-msg-tag {
+  font-size: 11px;
+  color: #9ca3af;
+  margin-bottom: 6px;
+}
+
+/* Input */
+.panda-chat-input {
+  border-top: 1px solid #1f2937;
+  padding: 8px;
+  background: #020617;
+  display: flex;
+  gap: 6px;
+}
+
+.panda-chat-input input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid #1f2937;
+  background: #020617;
+  color: #e5e7eb;
+  font-size: 13px;
+}
+
+.panda-chat-input input::placeholder {
+  color: #6b7280;
+}
+
+.panda-chat-input button {
+  border-radius: 999px;
+  border: none;
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #022c22;
+  font-size: 13px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.panda-chat-input button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Loading dots */
+.panda-typing {
+  display: inline-block;
+}
+
+.panda-typing span {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin: 0 1px;
+  border-radius: 999px;
+  background: #9ca3af;
+  animation: panda-bounce 1s infinite ease-in-out;
+}
+
+.panda-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.panda-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes panda-bounce {
+  0%, 80%, 100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* Mobile: thu nhỏ chút */
+@media (max-width: 600px) {
+  #panda-chat-window {
+    right: 12px;
+    bottom: 90px;
+    height: 360px;
+    width: calc(100vw - 24px);
+  }
+  #panda-chat-launcher {
+    right: 12px;
+    bottom: 16px;
+  }
+}
